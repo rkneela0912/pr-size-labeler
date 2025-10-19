@@ -1,0 +1,63 @@
+name: 'PR Size Labeler'
+description: 'Automatically label pull requests based on the number of lines changed (XS, S, M, L, XL)'
+author: 'rkneela0912'
+
+inputs:
+  github_token:
+    description: 'GitHub token for API access (use secrets.GITHUB_TOKEN)'
+    required: true
+  xs_label:
+    description: 'Label for extra small PRs'
+    default: 'size/XS'
+    required: false
+  s_label:
+    description: 'Label for small PRs'
+    default: 'size/S'
+    required: false
+  m_label:
+    description: 'Label for medium PRs'
+    default: 'size/M'
+    required: false
+  l_label:
+    description: 'Label for large PRs'
+    default: 'size/L'
+    required: false
+  xl_label:
+    description: 'Label for extra large PRs'
+    default: 'size/XL'
+    required: false
+  xs_max_lines:
+    description: 'Maximum lines changed for XS label'
+    default: '10'
+    required: false
+  s_max_lines:
+    description: 'Maximum lines changed for S label'
+    default: '100'
+    required: false
+  m_max_lines:
+    description: 'Maximum lines changed for M label'
+    default: '500'
+    required: false
+  l_max_lines:
+    description: 'Maximum lines changed for L label'
+    default: '1000'
+    required: false
+  ignore_files:
+    description: 'Comma-separated list of file patterns to ignore (e.g., "*.md,*.txt,package-lock.json")'
+    default: ''
+    required: false
+
+outputs:
+  size:
+    description: 'The size label applied (XS, S, M, L, or XL)'
+  lines_changed:
+    description: 'Total number of lines changed in the PR'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+
+branding:
+  icon: 'tag'
+  color: 'purple'
+

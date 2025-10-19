@@ -1,0 +1,50 @@
+name: PR Size Labeler with Custom Config
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: write
+    
+    steps:
+      - name: Label PR by size
+        id: labeler
+        uses: rkneela0912/pr-size-labeler@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Custom thresholds
+          xs_max_lines: 25
+          s_max_lines: 150
+          m_max_lines: 600
+          l_max_lines: 1200
+          # Ignore generated files and documentation
+          ignore_files: 'package-lock.json,yarn.lock,*.md,dist/*,*.min.js'
+      
+      - name: Comment on extra large PRs
+        if: steps.labeler.outputs.size == 'XL'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `🚨 **Large PR Detected**
+              
+              This PR has **${{ steps.labeler.outputs.lines_changed }}** lines changed.
+              
+              **Why smaller PRs are better:**
+              - ⚡ Faster code reviews
+              - 🧪 Easier to test
+              - 🔀 Fewer merge conflicts
+              - 📖 Better git history
+              
+              Consider splitting this into multiple focused PRs.`
+            })
+
