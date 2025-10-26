@@ -278,3 +278,12 @@ Helps teams prioritize reviews by automatically categorizing PR sizes.
 - Saves ~5 minutes per PR review
 - Improves review queue management
 - Reduces review bottlenecks
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to:
+- 🐛 Report bugs
+- 💡 Suggest features
+- 🔧 Submit pull requests
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
