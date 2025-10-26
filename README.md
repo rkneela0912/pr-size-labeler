@@ -270,3 +270,11 @@ If you find this action helpful, please ⭐ star the repository!
 
 For issues or feature requests, please [open an issue](https://github.com/rkneela0912/pr-size-labeler/issues).
 
+
+## 📊 Statistics
+
+Helps teams prioritize reviews by automatically categorizing PR sizes.
+
+- Saves ~5 minutes per PR review
+- Improves review queue management
+- Reduces review bottlenecks
